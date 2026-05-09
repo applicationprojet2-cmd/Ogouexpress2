@@ -29,6 +29,16 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Textarea } from '@/components/ui/textarea'
 
 /* ─── Animation helpers ─── */
 function FadeInWhenVisible({
@@ -115,7 +125,7 @@ const steps = [
 const pricingPlans = [
   {
     name: 'Express',
-    price: '2 500',
+    price: '3 000',
     unit: 'FCFA',
     description: 'Idéal pour les livraisons urgentes dans les communes centrales.',
     icon: Zap,
@@ -130,7 +140,7 @@ const pricingPlans = [
   },
   {
     name: 'Premium',
-    price: '4 500',
+    price: '5 500',
     unit: 'FCFA',
     description: 'Notre offre tout-inclus pour les professionnels et entreprises.',
     icon: Crown,
@@ -222,6 +232,21 @@ function Crown({ className }: { className?: string }) {
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [contactFormOpen, setContactFormOpen] = useState(false)
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null)
+  const [formSubmitted, setFormSubmitted] = useState(false)
+
+  const openContactForm = (plan?: string) => {
+    setSelectedPlan(plan || null)
+    setFormSubmitted(false)
+    setContactFormOpen(true)
+    setMobileMenuOpen(false)
+  }
+
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setFormSubmitted(true)
+  }
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20)
@@ -274,7 +299,10 @@ export default function Home() {
               >
                 Se connecter
               </Button>
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all">
+              <Button
+                onClick={() => openContactForm()}
+                className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all"
+              >
                 Commander
                 <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
@@ -317,7 +345,10 @@ export default function Home() {
                   <Button variant="outline" className="w-full border-blue-200 text-blue-600 hover:bg-blue-50">
                     Se connecter
                   </Button>
-                  <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                  <Button
+                    onClick={() => openContactForm()}
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                  >
                     Commander
                     <ArrowRight className="w-4 h-4 ml-1" />
                   </Button>
@@ -382,6 +413,7 @@ export default function Home() {
               >
                 <Button
                   size="lg"
+                  onClick={() => openContactForm()}
                   className="bg-blue-600 hover:bg-blue-700 text-white text-lg px-8 py-6 shadow-xl shadow-blue-500/25 hover:shadow-blue-500/40 transition-all group"
                 >
                   Commander maintenant
@@ -604,6 +636,7 @@ export default function Home() {
 
                   <CardFooter className="pb-6">
                     <Button
+                      onClick={() => openContactForm(plan.name)}
                       className={`w-full py-6 text-base font-semibold transition-all ${
                         plan.popular
                           ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/25'
@@ -682,6 +715,7 @@ export default function Home() {
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 size="lg"
+                onClick={() => openContactForm()}
                 className="bg-white text-blue-700 hover:bg-blue-50 text-lg px-10 py-6 shadow-xl font-semibold group"
               >
                 Commencer maintenant
@@ -836,6 +870,115 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* ═══ CONTACT FORM DIALOG ═══ */}
+      <Dialog open={contactFormOpen} onOpenChange={setContactFormOpen}>
+        <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-gray-900">
+              {formSubmitted ? 'Merci pour votre demande !' : 'Commander une livraison'}
+            </DialogTitle>
+            <DialogDescription className="text-gray-500">
+              {formSubmitted
+                ? 'Nous vous recontacterons dans les plus brefs délais.'
+                : selectedPlan
+                  ? `Vous avez choisi l'offre ${selectedPlan}. Remplissez le formulaire ci-dessous et nous vous recontacterons.`
+                  : 'Remplissez le formulaire ci-dessous et nous vous recontacterons rapidement.'
+              }
+            </DialogDescription>
+          </DialogHeader>
+
+          {formSubmitted ? (
+            <div className="py-8 text-center">
+              <div className="w-16 h-16 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-4">
+                <CheckCircle2 className="w-8 h-8 text-green-500" />
+              </div>
+              <p className="text-lg font-semibold text-gray-900 mb-2">Demande envoyée avec succès !</p>
+              <p className="text-gray-500 mb-6">
+                Notre équipe vous contactera dans les 30 prochaines minutes pour confirmer votre livraison.
+              </p>
+              <Button
+                onClick={() => {
+                  setContactFormOpen(false)
+                  setFormSubmitted(false)
+                }}
+                className="bg-blue-600 hover:bg-blue-700 text-white"
+              >
+                Fermer
+              </Button>
+            </div>
+          ) : (
+            <form onSubmit={handleFormSubmit} className="space-y-5">
+              {selectedPlan && (
+                <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center">
+                    <Package className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-blue-900">Offre {selectedPlan}</p>
+                    <p className="text-sm text-blue-600">
+                      {pricingPlans.find(p => p.name === selectedPlan)?.price} FCFA
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="firstName">Prénom *</Label>
+                  <Input id="firstName" placeholder="Aminata" required />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="lastName">Nom *</Label>
+                  <Input id="lastName" placeholder="Koné" required />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="phone">Téléphone *</Label>
+                <Input id="phone" type="tel" placeholder="+225 07 XX XX XX XX" required />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input id="email" type="email" placeholder="votre@email.com" />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="pickup">Adresse de départ *</Label>
+                  <Input id="pickup" placeholder="Ex: Cocody Riviera" required />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="delivery">Adresse d'arrivée *</Label>
+                  <Input id="delivery" placeholder="Ex: Plateau Avenue" required />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="message">Message (optionnel)</Label>
+                <Textarea
+                  id="message"
+                  placeholder="Détails sur votre colis, instructions spéciales..."
+                  rows={3}
+                />
+              </div>
+
+              <Button
+                type="submit"
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-6 text-base font-semibold shadow-lg shadow-blue-500/25"
+              >
+                Envoyer ma demande
+                <Send className="w-4 h-4 ml-2" />
+              </Button>
+
+              <p className="text-xs text-gray-400 text-center">
+                En soumettant ce formulaire, vous acceptez notre politique de confidentialité.
+              </p>
+            </form>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
