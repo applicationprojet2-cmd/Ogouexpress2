@@ -91,7 +91,7 @@ function DiagnosticMixer() {
       {items.map((m, i) => (
         <div
           key={`${m.value}-${i}`}
-          className="flex items-center gap-4 bg-[#0D0D12]/60 rounded-[1.2rem] p-4 transition-all duration-700"
+          className="flex items-center gap-4 bg-[#F5F0EA] rounded-[1.2rem] p-4 transition-all duration-700"
           style={{
             transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
             opacity: i === 0 ? 1 : i === 1 ? 0.6 : 0.3,
@@ -102,8 +102,8 @@ function DiagnosticMixer() {
             {m.value}
           </span>
           <div>
-            <p className="text-[#FAF8F5] text-sm font-medium">{m.label}</p>
-            <p className="text-[#FAF8F5]/40 text-xs">{m.desc}</p>
+            <p className="text-[#1A1A2E] text-sm font-medium">{m.label}</p>
+            <p className="text-[#9A9A9A] text-xs">{m.desc}</p>
           </div>
         </div>
       ))}
@@ -144,14 +144,14 @@ function TelemetryTypewriter() {
   }, [charIndex, msgIndex]);
 
   return (
-    <div className="mt-6 bg-[#0D0D12]/60 rounded-[1.2rem] p-4 font-[family-name:var(--font-jetbrains)]">
+    <div className="mt-6 bg-[#F5F0EA] rounded-[1.2rem] p-4 font-[family-name:var(--font-jetbrains)]">
       <div className="flex items-center gap-2 mb-3">
         <span className="pulse-dot inline-block w-2 h-2 rounded-full bg-emerald-400" />
         <span className="text-emerald-400 text-xs uppercase tracking-wider">
           Flux en Direct
         </span>
       </div>
-      <p className="text-[#FAF8F5]/80 text-sm min-h-[1.5rem]">
+      <p className="text-[#2A2A3A] text-sm min-h-[1.5rem]">
         {text}
         <span className="typing-cursor text-[#C9A84C] ml-0.5">▎</span>
       </p>
@@ -223,7 +223,7 @@ function ProtocolCursor() {
   }, []);
 
   return (
-    <div className="mt-6 bg-[#0D0D12]/60 rounded-[1.2rem] p-4 relative">
+    <div className="mt-6 bg-[#F5F0EA] rounded-[1.2rem] p-4 relative">
       <div className="flex gap-2 mb-4">
         {days.map((d, i) => (
           <div
@@ -231,7 +231,7 @@ function ProtocolCursor() {
             className={`w-10 h-10 rounded-xl flex items-center justify-center text-sm font-medium transition-all duration-300 ${
               activeDay === i
                 ? 'bg-[#C9A84C] text-[#0D0D12] scale-95'
-                : 'bg-[#2A2A35] text-[#FAF8F5]/50'
+                : 'bg-[#EDEAE4] text-[#6B6B7B]'
             }`}
           >
             {d}
@@ -242,7 +242,7 @@ function ProtocolCursor() {
         className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${
           saved
             ? 'bg-[#C9A84C] text-[#0D0D12]'
-            : 'bg-[#2A2A35] text-[#FAF8F5]/50'
+            : 'bg-[#EDEAE4] text-[#6B6B7B]'
         }`}
       >
         {saved ? '✓ Sauvegardé' : 'Sauvegarder'}
@@ -363,7 +363,7 @@ function ScanningGridSVG() {
           cx={30 + col * 35}
           cy={15 + row * 20}
           r="2"
-          fill="#FAF8F5"
+          fill="#1A1A2E"
           opacity="0.2"
         />
       );
@@ -469,12 +469,12 @@ function ContactFormDialog({ open, onOpenChange, selectedPlan }: ContactDialogPr
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className="bg-[#2A2A35] border border-[#2A2A35] text-[#FAF8F5] sm:max-w-lg rounded-[2rem] max-h-[90vh] overflow-y-auto">
+      <DialogContent className="bg-white border border-[#E8E4DC] text-[#1A1A2E] sm:max-w-lg rounded-[2rem] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="font-[family-name:var(--font-inter)] text-xl tracking-[-0.02em]">
             Commander une livraison
           </DialogTitle>
-          <DialogDescription className="text-[#FAF8F5]/50">
+          <DialogDescription className="text-[#6B6B7B]">
             Remplissez vos informations pour démarrer.
           </DialogDescription>
         </DialogHeader>
@@ -492,7 +492,7 @@ function ContactFormDialog({ open, onOpenChange, selectedPlan }: ContactDialogPr
             <h3 className="font-[family-name:var(--font-inter)] text-xl tracking-[-0.02em]">
               Demande envoyée !
             </h3>
-            <p className="text-[#FAF8F5]/50 text-sm text-center">
+            <p className="text-[#6B6B7B] text-sm text-center">
               Notre équipe vous contactera dans les plus brefs délais.
             </p>
             <Button
@@ -506,26 +506,26 @@ function ContactFormDialog({ open, onOpenChange, selectedPlan }: ContactDialogPr
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1.5">
-                <Label className="text-[#FAF8F5]/70 text-xs">Prénom</Label>
+                <Label className="text-[#4A4A5A] text-xs">Prénom</Label>
                 <Input
                   name="prenom"
                   value={form.prenom}
                   onChange={handleChange}
-                  className="bg-[#0D0D12]/50 border-[#2A2A35] text-[#FAF8F5] rounded-xl focus-visible:ring-[#C9A84C]/30"
+                  className="bg-[#F5F0EA] border-[#E8E4DC] text-[#1A1A2E] rounded-xl focus-visible:ring-[#C9A84C]/30"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <Label className="text-[#FAF8F5]/70 text-xs">Nom</Label>
+                <Label className="text-[#4A4A5A] text-xs">Nom</Label>
                 <Input
                   name="nom"
                   value={form.nom}
                   onChange={handleChange}
-                  className="bg-[#0D0D12]/50 border-[#2A2A35] text-[#FAF8F5] rounded-xl focus-visible:ring-[#C9A84C]/30"
+                  className="bg-[#F5F0EA] border-[#E8E4DC] text-[#1A1A2E] rounded-xl focus-visible:ring-[#C9A84C]/30"
                 />
               </div>
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label className="text-[#FAF8F5]/70 text-xs">
+              <Label className="text-[#4A4A5A] text-xs">
                 Téléphone <span className="text-[#C9A84C]">*</span>
               </Label>
               <Input
@@ -534,21 +534,21 @@ function ContactFormDialog({ open, onOpenChange, selectedPlan }: ContactDialogPr
                 value={form.telephone}
                 onChange={handleChange}
                 placeholder="+225 XX XX XX XX"
-                className="bg-[#0D0D12]/50 border-[#2A2A35] text-[#FAF8F5] rounded-xl focus-visible:ring-[#C9A84C]/30"
+                className="bg-[#F5F0EA] border-[#E8E4DC] text-[#1A1A2E] rounded-xl focus-visible:ring-[#C9A84C]/30"
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label className="text-[#FAF8F5]/70 text-xs">Email (optionnel)</Label>
+              <Label className="text-[#4A4A5A] text-xs">Email (optionnel)</Label>
               <Input
                 name="email"
                 type="email"
                 value={form.email}
                 onChange={handleChange}
-                className="bg-[#0D0D12]/50 border-[#2A2A35] text-[#FAF8F5] rounded-xl focus-visible:ring-[#C9A84C]/30"
+                className="bg-[#F5F0EA] border-[#E8E4DC] text-[#1A1A2E] rounded-xl focus-visible:ring-[#C9A84C]/30"
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label className="text-[#FAF8F5]/70 text-xs">
+              <Label className="text-[#4A4A5A] text-xs">
                 Adresse départ <span className="text-[#C9A84C]">*</span>
               </Label>
               <Input
@@ -557,11 +557,11 @@ function ContactFormDialog({ open, onOpenChange, selectedPlan }: ContactDialogPr
                 value={form.adresseDepart}
                 onChange={handleChange}
                 placeholder="Ex: Cocody Riviera 3"
-                className="bg-[#0D0D12]/50 border-[#2A2A35] text-[#FAF8F5] rounded-xl focus-visible:ring-[#C9A84C]/30"
+                className="bg-[#F5F0EA] border-[#E8E4DC] text-[#1A1A2E] rounded-xl focus-visible:ring-[#C9A84C]/30"
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label className="text-[#FAF8F5]/70 text-xs">
+              <Label className="text-[#4A4A5A] text-xs">
                 Adresse arrivée <span className="text-[#C9A84C]">*</span>
               </Label>
               <Input
@@ -570,17 +570,17 @@ function ContactFormDialog({ open, onOpenChange, selectedPlan }: ContactDialogPr
                 value={form.adresseArrivee}
                 onChange={handleChange}
                 placeholder="Ex: Plateau Avenue Franchet d'Espérey"
-                className="bg-[#0D0D12]/50 border-[#2A2A35] text-[#FAF8F5] rounded-xl focus-visible:ring-[#C9A84C]/30"
+                className="bg-[#F5F0EA] border-[#E8E4DC] text-[#1A1A2E] rounded-xl focus-visible:ring-[#C9A84C]/30"
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <Label className="text-[#FAF8F5]/70 text-xs">Message (optionnel)</Label>
+              <Label className="text-[#4A4A5A] text-xs">Message (optionnel)</Label>
               <Textarea
                 name="message"
                 value={form.message}
                 onChange={handleChange}
                 placeholder="Instructions spéciales..."
-                className="bg-[#0D0D12]/50 border-[#2A2A35] text-[#FAF8F5] rounded-xl focus-visible:ring-[#C9A84C]/30 min-h-[80px]"
+                className="bg-[#F5F0EA] border-[#E8E4DC] text-[#1A1A2E] rounded-xl focus-visible:ring-[#C9A84C]/30 min-h-[80px]"
               />
             </div>
             <MagneticButton
@@ -780,7 +780,7 @@ export default function OgouExpressLanding() {
         ref={navRef}
         className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 rounded-full transition-all duration-500 px-6 py-3 flex items-center gap-6 ${
           scrolled
-            ? 'bg-[#0D0D12]/60 backdrop-blur-xl border border-[#2A2A35]/50 shadow-2xl'
+            ? 'bg-white/80 backdrop-blur-xl border border-[#E8E4DC] shadow-lg'
             : 'bg-transparent'
         }`}
       >
@@ -801,7 +801,7 @@ export default function OgouExpressLanding() {
               key={link.href}
               href={link.href}
               className={`text-sm font-medium transition-colors duration-300 hover:text-[#C9A84C] ${
-                scrolled ? 'text-[#FAF8F5]/70' : 'text-[#FAF8F5]/60'
+                scrolled ? 'text-[#4A4A5A]' : 'text-[#FAF8F5]/60'
               }`}
             >
               {link.label}
@@ -914,49 +914,49 @@ export default function OgouExpressLanding() {
           <p className="text-[#C9A84C] text-sm uppercase tracking-widest font-[family-name:var(--font-jetbrains)] mb-3">
             Fonctionnalités
           </p>
-          <h2 className="font-[family-name:var(--font-inter)] text-3xl md:text-4xl tracking-[-0.02em] text-[#FAF8F5]">
+          <h2 className="font-[family-name:var(--font-inter)] text-3xl md:text-4xl tracking-[-0.02em] text-[#1A1A2E]">
             Conçu pour l&apos;excellence
           </h2>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
           {/* Card 1 */}
-          <div className="feature-card bg-[#2A2A35] border border-[#2A2A35] rounded-[2rem] p-8 lift-hover">
+          <div className="feature-card bg-white border border-[#E8E4DC] shadow-sm rounded-[2rem] p-8 lift-hover">
             <div className="flex items-center gap-3 mb-2">
               <Zap className="w-5 h-5 text-[#C9A84C]" />
-              <h3 className="font-[family-name:var(--font-inter)] text-lg tracking-[-0.02em] text-[#FAF8F5]">
+              <h3 className="font-[family-name:var(--font-inter)] text-lg tracking-[-0.02em] text-[#1A1A2E]">
                 Vitesse Fulgurante
               </h3>
             </div>
-            <p className="text-[#FAF8F5]/50 text-sm mb-1">
+            <p className="text-[#6B6B7B] text-sm mb-1">
               Colis livrés en moins de 2 heures
             </p>
             <DiagnosticMixer />
           </div>
 
           {/* Card 2 */}
-          <div className="feature-card bg-[#2A2A35] border border-[#2A2A35] rounded-[2rem] p-8 lift-hover">
+          <div className="feature-card bg-white border border-[#E8E4DC] shadow-sm rounded-[2rem] p-8 lift-hover">
             <div className="flex items-center gap-3 mb-2">
               <Target className="w-5 h-5 text-[#C9A84C]" />
-              <h3 className="font-[family-name:var(--font-inter)] text-lg tracking-[-0.02em] text-[#FAF8F5]">
+              <h3 className="font-[family-name:var(--font-inter)] text-lg tracking-[-0.02em] text-[#1A1A2E]">
                 Précision Absolue
               </h3>
             </div>
-            <p className="text-[#FAF8F5]/50 text-sm mb-1">
+            <p className="text-[#6B6B7B] text-sm mb-1">
               Suivi en temps réel de chaque livraison
             </p>
             <TelemetryTypewriter />
           </div>
 
           {/* Card 3 */}
-          <div className="feature-card bg-[#2A2A35] border border-[#2A2A35] rounded-[2rem] p-8 lift-hover">
+          <div className="feature-card bg-white border border-[#E8E4DC] shadow-sm rounded-[2rem] p-8 lift-hover">
             <div className="flex items-center gap-3 mb-2">
               <Shield className="w-5 h-5 text-[#C9A84C]" />
-              <h3 className="font-[family-name:var(--font-inter)] text-lg tracking-[-0.02em] text-[#FAF8F5]">
+              <h3 className="font-[family-name:var(--font-inter)] text-lg tracking-[-0.02em] text-[#1A1A2E]">
                 Fiabilité Sans Faille
               </h3>
             </div>
-            <p className="text-[#FAF8F5]/50 text-sm mb-1">
+            <p className="text-[#6B6B7B] text-sm mb-1">
               Coursiers vérifiés et colis assurés
             </p>
             <ProtocolCursor />
@@ -979,17 +979,17 @@ export default function OgouExpressLanding() {
               'url(https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1920&q=80)',
           }}
         />
-        <div className="absolute inset-0 bg-[#0D0D12]/70" />
+        <div className="absolute inset-0 bg-[#FAF8F5]/85" />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <p className="philosophie-line font-[family-name:var(--font-inter)] text-lg md:text-xl text-[#FAF8F5]/50 max-w-2xl mx-auto leading-relaxed mb-8">
+          <p className="philosophie-line font-[family-name:var(--font-inter)] text-lg md:text-xl text-[#6B6B7B] max-w-2xl mx-auto leading-relaxed mb-8">
             La plupart des services de livraison se concentrent sur : le volume et
             les délais standards.
           </p>
-          <p className="philosophie-line font-[family-name:var(--font-inter)] text-lg md:text-xl text-[#FAF8F5]/50 max-w-2xl mx-auto leading-relaxed mb-2">
+          <p className="philosophie-line font-[family-name:var(--font-inter)] text-lg md:text-xl text-[#6B6B7B] max-w-2xl mx-auto leading-relaxed mb-2">
             Nous nous concentrons sur :
           </p>
-          <p className="philosophie-line font-[family-name:var(--font-playfair)] text-4xl md:text-6xl lg:text-7xl text-[#FAF8F5] leading-tight">
+          <p className="philosophie-line font-[family-name:var(--font-playfair)] text-4xl md:text-6xl lg:text-7xl text-[#1A1A2E] leading-tight">
             la <span className="text-[#C9A84C]">vitesse chirurgicale</span>.
           </p>
         </div>
@@ -1007,23 +1007,23 @@ export default function OgouExpressLanding() {
           <p className="text-[#C9A84C] text-sm uppercase tracking-widest font-[family-name:var(--font-jetbrains)] mb-3">
             Protocole
           </p>
-          <h2 className="font-[family-name:var(--font-inter)] text-3xl md:text-4xl tracking-[-0.02em] text-[#FAF8F5]">
+          <h2 className="font-[family-name:var(--font-inter)] text-3xl md:text-4xl tracking-[-0.02em] text-[#1A1A2E]">
             Notre méthode
           </h2>
         </div>
 
         <div className="flex flex-col gap-8">
           {/* Card 1 — Commande */}
-          <div className="protocole-card sticky top-8 bg-[#2A2A35] rounded-[3rem] border border-[#2A2A35]/50 p-8 md:p-12 z-10">
+          <div className="protocole-card sticky top-8 bg-white rounded-[3rem] border border-[#E8E4DC] shadow-sm p-8 md:p-12 z-10">
             <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
               <div className="flex-1">
                 <span className="font-[family-name:var(--font-jetbrains)] text-[#C9A84C] text-sm">
                   01
                 </span>
-                <h3 className="font-[family-name:var(--font-inter)] text-2xl md:text-3xl tracking-[-0.02em] text-[#FAF8F5] mt-2 mb-4">
+                <h3 className="font-[family-name:var(--font-inter)] text-2xl md:text-3xl tracking-[-0.02em] text-[#1A1A2E] mt-2 mb-4">
                   Commande
                 </h3>
-                <p className="text-[#FAF8F5]/50 leading-relaxed">
+                <p className="text-[#6B6B7B] leading-relaxed">
                   Vous passez commande, notre système localise le coursier optimal.
                 </p>
               </div>
@@ -1034,16 +1034,16 @@ export default function OgouExpressLanding() {
           </div>
 
           {/* Card 2 — Collecte */}
-          <div className="protocole-card sticky top-8 bg-[#2A2A35] rounded-[3rem] border border-[#2A2A35]/50 p-8 md:p-12 z-20">
+          <div className="protocole-card sticky top-8 bg-white rounded-[3rem] border border-[#E8E4DC] shadow-sm p-8 md:p-12 z-20">
             <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
               <div className="flex-1">
                 <span className="font-[family-name:var(--font-jetbrains)] text-[#C9A84C] text-sm">
                   02
                 </span>
-                <h3 className="font-[family-name:var(--font-inter)] text-2xl md:text-3xl tracking-[-0.02em] text-[#FAF8F5] mt-2 mb-4">
+                <h3 className="font-[family-name:var(--font-inter)] text-2xl md:text-3xl tracking-[-0.02em] text-[#1A1A2E] mt-2 mb-4">
                   Collecte
                 </h3>
-                <p className="text-[#FAF8F5]/50 leading-relaxed">
+                <p className="text-[#6B6B7B] leading-relaxed">
                   Un coursier vérifié arrive en 15 minutes. Colis scanné et assuré.
                 </p>
               </div>
@@ -1054,16 +1054,16 @@ export default function OgouExpressLanding() {
           </div>
 
           {/* Card 3 — Livraison */}
-          <div className="protocole-card sticky top-8 bg-[#2A2A35] rounded-[3rem] border border-[#2A2A35]/50 p-8 md:p-12 z-30">
+          <div className="protocole-card sticky top-8 bg-white rounded-[3rem] border border-[#E8E4DC] shadow-sm p-8 md:p-12 z-30">
             <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12">
               <div className="flex-1">
                 <span className="font-[family-name:var(--font-jetbrains)] text-[#C9A84C] text-sm">
                   03
                 </span>
-                <h3 className="font-[family-name:var(--font-inter)] text-2xl md:text-3xl tracking-[-0.02em] text-[#FAF8F5] mt-2 mb-4">
+                <h3 className="font-[family-name:var(--font-inter)] text-2xl md:text-3xl tracking-[-0.02em] text-[#1A1A2E] mt-2 mb-4">
                   Livraison
                 </h3>
-                <p className="text-[#FAF8F5]/50 leading-relaxed">
+                <p className="text-[#6B6B7B] leading-relaxed">
                   Acheminement optimal, suivi en temps réel, confirmation instantanée.
                 </p>
               </div>
@@ -1087,24 +1087,24 @@ export default function OgouExpressLanding() {
           <p className="text-[#C9A84C] text-sm uppercase tracking-widest font-[family-name:var(--font-jetbrains)] mb-3">
             Tarifs
           </p>
-          <h2 className="font-[family-name:var(--font-inter)] text-3xl md:text-4xl tracking-[-0.02em] text-[#FAF8F5]">
+          <h2 className="font-[family-name:var(--font-inter)] text-3xl md:text-4xl tracking-[-0.02em] text-[#1A1A2E]">
             Un prix pour chaque besoin
           </h2>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 items-center max-w-5xl mx-auto">
           {/* Essentiel */}
-          <div className="pricing-card bg-[#2A2A35] rounded-[2rem] border border-[#2A2A35]/50 p-8 flex flex-col lift-hover">
-            <h3 className="font-[family-name:var(--font-inter)] text-xl tracking-[-0.02em] text-[#FAF8F5] mb-1">
+          <div className="pricing-card bg-white rounded-[2rem] border border-[#E8E4DC] shadow-sm p-8 flex flex-col lift-hover">
+            <h3 className="font-[family-name:var(--font-inter)] text-xl tracking-[-0.02em] text-[#1A1A2E] mb-1">
               Essentiel
             </h3>
             <div className="flex items-baseline gap-1 mb-6">
               <span className="font-[family-name:var(--font-jetbrains)] text-3xl text-[#C9A84C]">
                 1 500
               </span>
-              <span className="text-[#FAF8F5]/40 text-sm">FCFA</span>
+              <span className="text-[#9A9A9A] text-sm">FCFA</span>
             </div>
-            <Separator className="bg-[#2A2A35] mb-6" />
+            <Separator className="bg-[#E8E4DC] mb-6" />
             <ul className="flex flex-col gap-3 mb-8 flex-1">
               {[
                 'Livraison sous 4-6h',
@@ -1112,7 +1112,7 @@ export default function OgouExpressLanding() {
                 'Suivi en temps réel',
                 'Assurance basique',
               ].map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm text-[#FAF8F5]/60">
+                <li key={f} className="flex items-start gap-2 text-sm text-[#6B6B7B]">
                   <CheckCircle className="w-4 h-4 text-[#C9A84C] shrink-0 mt-0.5" />
                   {f}
                 </li>
@@ -1128,7 +1128,7 @@ export default function OgouExpressLanding() {
           </div>
 
           {/* Performance (highlighted) */}
-          <div className="pricing-card bg-[#2A2A35] rounded-[2rem] border-2 border-[#C9A84C] p-8 flex flex-col relative scale-[1.03] shadow-[0_0_40px_rgba(201,168,76,0.15)] lift-hover">
+          <div className="pricing-card bg-white rounded-[2rem] border-2 border-[#C9A84C] p-8 flex flex-col relative scale-[1.03] shadow-[0_0_40px_rgba(201,168,76,0.15)] lift-hover">
             <div className="absolute -top-3 left-1/2 -translate-x-1/2">
               <Badge className="bg-[#C9A84C] text-[#0D0D12] border-none px-4 py-1 text-xs font-semibold">
                 Populaire
@@ -1136,16 +1136,16 @@ export default function OgouExpressLanding() {
             </div>
             {/* Gradient accent at top */}
             <div className="absolute top-0 left-0 right-0 h-1 rounded-t-[2rem] bg-gradient-to-r from-[#C9A84C]/0 via-[#C9A84C] to-[#C9A84C]/0" />
-            <h3 className="font-[family-name:var(--font-inter)] text-xl tracking-[-0.02em] text-[#FAF8F5] mb-1">
+            <h3 className="font-[family-name:var(--font-inter)] text-xl tracking-[-0.02em] text-[#1A1A2E] mb-1">
               Performance
             </h3>
             <div className="flex items-baseline gap-1 mb-6">
               <span className="font-[family-name:var(--font-jetbrains)] text-3xl text-[#C9A84C]">
                 3 000
               </span>
-              <span className="text-[#FAF8F5]/40 text-sm">FCFA</span>
+              <span className="text-[#9A9A9A] text-sm">FCFA</span>
             </div>
-            <Separator className="bg-[#2A2A35] mb-6" />
+            <Separator className="bg-[#E8E4DC] mb-6" />
             <ul className="flex flex-col gap-3 mb-8 flex-1">
               {[
                 'Livraison en moins de 2h',
@@ -1154,7 +1154,7 @@ export default function OgouExpressLanding() {
                 'Assurance renforcée',
                 'Support prioritaire',
               ].map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm text-[#FAF8F5]/60">
+                <li key={f} className="flex items-start gap-2 text-sm text-[#6B6B7B]">
                   <CheckCircle className="w-4 h-4 text-[#C9A84C] shrink-0 mt-0.5" />
                   {f}
                 </li>
@@ -1170,17 +1170,17 @@ export default function OgouExpressLanding() {
           </div>
 
           {/* Entreprise */}
-          <div className="pricing-card bg-[#2A2A35] rounded-[2rem] border border-[#2A2A35]/50 p-8 flex flex-col lift-hover">
-            <h3 className="font-[family-name:var(--font-inter)] text-xl tracking-[-0.02em] text-[#FAF8F5] mb-1">
+          <div className="pricing-card bg-white rounded-[2rem] border border-[#E8E4DC] shadow-sm p-8 flex flex-col lift-hover">
+            <h3 className="font-[family-name:var(--font-inter)] text-xl tracking-[-0.02em] text-[#1A1A2E] mb-1">
               Entreprise
             </h3>
             <div className="flex items-baseline gap-1 mb-6">
               <span className="font-[family-name:var(--font-jetbrains)] text-3xl text-[#C9A84C]">
                 5 500
               </span>
-              <span className="text-[#FAF8F5]/40 text-sm">FCFA</span>
+              <span className="text-[#9A9A9A] text-sm">FCFA</span>
             </div>
-            <Separator className="bg-[#2A2A35] mb-6" />
+            <Separator className="bg-[#E8E4DC] mb-6" />
             <ul className="flex flex-col gap-3 mb-8 flex-1">
               {[
                 'Livraison en moins de 1h',
@@ -1189,7 +1189,7 @@ export default function OgouExpressLanding() {
                 'API intégration',
                 'Assurance complète',
               ].map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm text-[#FAF8F5]/60">
+                <li key={f} className="flex items-start gap-2 text-sm text-[#6B6B7B]">
                   <CheckCircle className="w-4 h-4 text-[#C9A84C] shrink-0 mt-0.5" />
                   {f}
                 </li>

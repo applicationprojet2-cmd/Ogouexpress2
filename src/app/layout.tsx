@@ -45,7 +45,7 @@ export default function RootLayout({
   return (
     <html lang="fr" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${playfair.variable} ${jetbrains.variable} antialiased bg-[#0D0D12] text-[#FAF8F5]`}
+        className={`${inter.variable} ${playfair.variable} ${jetbrains.variable} antialiased bg-[#FAF8F5] text-[#1A1A2E]`}
       >
         {/* SVG Noise Filter */}
         <svg className="absolute w-0 h-0">

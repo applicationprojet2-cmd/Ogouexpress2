@@ -189,10 +189,10 @@ html {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0D0D12;
+  background: #FAF8F5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2A2A35;
+  background: #D5D0C8;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {

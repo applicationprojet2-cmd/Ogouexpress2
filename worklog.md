@@ -41,3 +41,48 @@ Stage Summary:
 - Hero section now uses the uploaded courier/motorbike image as background
 - Image is served locally from /public/hero-bg.jpg
 - All existing gradient overlays and text content remain intact
+
+---
+Task ID: 3
+Agent: Sub Agent
+Task: Lighten OgouExpress theme from dark to light (preserve champagne gold #C9A84C accent)
+
+Work Log:
+- Read full page.tsx (1364 lines), layout.tsx, and globals.css before making changes
+- Applied systematic color mapping to transform dark theme to light theme:
+
+### page.tsx changes:
+- **DiagnosticMixer**: `bg-[#0D0D12]/60` → `bg-[#F5F0EA]`, `text-[#FAF8F5]` → `text-[#1A1A2E]`, `text-[#FAF8F5]/40` → `text-[#9A9A9A]`
+- **TelemetryTypewriter**: `bg-[#0D0D12]/60` → `bg-[#F5F0EA]`, `text-[#FAF8F5]/80` → `text-[#2A2A3A]`
+- **ProtocolCursor**: `bg-[#0D0D12]/60` → `bg-[#F5F0EA]`, inactive day/save buttons `bg-[#2A2A35] text-[#FAF8F5]/50` → `bg-[#EDEAE4] text-[#6B6B7B]`
+- **ScanningGridSVG**: `fill="#FAF8F5"` → `fill="#1A1A2E"` (dots visible on light bg)
+- **ContactFormDialog**: `bg-[#2A2A35] border border-[#2A2A35] text-[#FAF8F5]` → `bg-white border border-[#E8E4DC] text-[#1A1A2E]`, labels `text-[#FAF8F5]/70` → `text-[#4A4A5A]`, inputs `bg-[#0D0D12]/50 border-[#2A2A35] text-[#FAF8F5]` → `bg-[#F5F0EA] border-[#E8E4DC] text-[#1A1A2E]`, descriptions `text-[#FAF8F5]/50` → `text-[#6B6B7B]`
+- **Navbar scrolled**: `bg-[#0D0D12]/60 backdrop-blur-xl border border-[#2A2A35]/50 shadow-2xl` → `bg-white/80 backdrop-blur-xl border border-[#E8E4DC] shadow-lg`, nav links scrolled `text-[#FAF8F5]/70` → `text-[#4A4A5A]`
+- **Feature cards**: `bg-[#2A2A35] border border-[#2A2A35]` → `bg-white border border-[#E8E4DC] shadow-sm`, headings `text-[#FAF8F5]` → `text-[#1A1A2E]`, descriptions `text-[#FAF8F5]/50` → `text-[#6B6B7B]`
+- **Section headings** (Features, Protocole, Tarifs): `text-[#FAF8F5]` → `text-[#1A1A2E]`
+- **Philosophie**: overlay `bg-[#0D0D12]/70` → `bg-[#FAF8F5]/85`, text `text-[#FAF8F5]/50` → `text-[#6B6B7B]`, big quote `text-[#FAF8F5]` → `text-[#1A1A2E]`
+- **Protocole cards**: `bg-[#2A2A35] border border-[#2A2A35]/50` → `bg-white border border-[#E8E4DC] shadow-sm`, headings/descriptions updated
+- **Pricing cards**: `bg-[#2A2A35] border border-[#2A2A35]/50` → `bg-white border border-[#E8E4DC] shadow-sm`, Performance card `bg-[#2A2A35]` → `bg-white`, headings `text-[#FAF8F5]` → `text-[#1A1A2E]`, FCFA `text-[#FAF8F5]/40` → `text-[#9A9A9A]`, Separators `bg-[#2A2A35]` → `bg-[#E8E4DC]`, list items `text-[#FAF8F5]/60` → `text-[#6B6B7B]`
+
+### Sections preserved as dark (no changes):
+- Hero section (lines ~860-903) — dark overlay with background image
+- Mobile menu overlay — `bg-[#0D0D12]/95` and `text-[#FAF8F5]` kept
+- Footer — all dark colors preserved for anchoring
+- Navbar not-scrolled state — transparent over dark hero
+- CTA banner button — dark button on gold background
+- All `text-[#C9A84C]`, `bg-[#C9A84C]`, `bg-[#C9A84C]/10`, `bg-[#C9A84C]/20`, `border-[#C9A84C]/30` preserved
+
+### layout.tsx changes:
+- Body classes: `bg-[#0D0D12] text-[#FAF8F5]` → `bg-[#FAF8F5] text-[#1A1A2E]`
+
+### globals.css changes:
+- Scrollbar track: `#0D0D12` → `#FAF8F5`
+- Scrollbar thumb: `#2A2A35` → `#D5D0C8`
+- Scrollbar thumb hover: `#C9A84C` kept (champagne gold accent)
+
+Stage Summary:
+- Complete dark-to-light theme transformation preserving premium champagne gold (#C9A84C) accent
+- Hero, mobile menu, and footer kept dark for visual contrast and anchoring
+- All card backgrounds now white with light borders and subtle shadows
+- Text colors mapped from light-on-dark to dark-on-light systematically
+- Zero lint errors
