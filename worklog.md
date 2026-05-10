@@ -25,3 +25,19 @@ Stage Summary:
 - 3 truly interactive feature cards (not static)
 - 3 SVG animations in protocol section
 - Zero lint errors, dev server running successfully
+
+---
+Task ID: 2
+Agent: Main Agent
+Task: Integrate uploaded courier image as hero background
+
+Work Log:
+- Copied uploaded image from /upload/male-courier-carries-heavy-parcel-boxes-drives-slowly-motorbike-wears-protective-helmet-head.jpg to /public/hero-bg.jpg
+- Updated hero section backgroundImage URL from Unsplash external URL to local /hero-bg.jpg
+- Verified dev server compiled successfully with Fast Refresh
+- Lint passed with no errors
+
+Stage Summary:
+- Hero section now uses the uploaded courier/motorbike image as background
+- Image is served locally from /public/hero-bg.jpg
+- All existing gradient overlays and text content remain intact

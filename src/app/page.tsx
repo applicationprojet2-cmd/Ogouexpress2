@@ -869,7 +869,7 @@ export default function OgouExpressLanding() {
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage:
-              'url(https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&w=1920&q=80)',
+              'url(/hero-bg.jpg)',
           }}
         />
         {/* Gradient overlay */}
