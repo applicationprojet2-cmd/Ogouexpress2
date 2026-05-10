@@ -50,5 +50,7 @@ test
 prompt
 
 server.log
+# Upload directory (temporary user files)
+/upload/
 # Skills directory
 /skills/
